@@ -32,6 +32,24 @@ jobs:
           key: ${{ runner.os }}-mix-${{ hashFiles('**/mix.lock') }}
           restore-keys: ${{ runner.os }}-mix-
 
+      - name: Restore PLT cache
+        uses: actions/cache@v3
+        with:
+          path: _build/*/dialyzer_plt_*.plt
+          key: ${{ runner.os }}-dialyzer-${{ matrix.otp }}-${{ matrix.elixir }}-${{ hashFiles('**/mix.lock') }}
+          restore-keys: |
+            ${{ runner.os }}-dialyzer-${{ matrix.otp }}-${{ matrix.elixir }}-
+            ${{ runner.os }}-dialyzer-
+
+      - name: Restore build cache
+        uses: actions/cache@v3
+        with:
+          path: _build
+          key: ${{ runner.os }}-build-${{ matrix.otp }}-${{ matrix.elixir }}-${{ hashFiles('**/mix.lock') }}
+          restore-keys: |
+            ${{ runner.os }}-build-${{ matrix.otp }}-${{ matrix.elixir }}-
+            ${{ runner.os }}-build-
+
       - name: Install rebar3
         run: |
           mkdir -p ~/.local/bin
