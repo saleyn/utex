@@ -10,18 +10,18 @@ A collection of utility modules for Elixir.
 
 #### When to Use Dec
 
-✓ **Financial calculations** — prices, quantities, amounts, fees
-✓ **Fixed precision** — 2 decimals for USD, 3 for cryptographic units, etc.
-✓ **Performance matters** — Dec is faster than `Decimal` for fixed-precision operations
-✓ **Non-negative values** — prices and quantities are typically non-negative
+- **Financial calculations** — prices, quantities, amounts, fees
+- **Fixed precision** — 2 decimals for USD, 3 for cryptographic units, etc.
+- **Performance matters** — Dec is faster than `Decimal` for fixed-precision operations
+- **Non-negative values** — prices and quantities are typically non-negative
 
 #### When to Use Decimal
 
-✓ **Arbitrary precision** — unlimited decimal places
-✓ **Variable precision** — operations change precision
-✓ **Special values** — infinity, NaN support needed
-✓ **Database integration** — Ecto support
-✓ **Negatives are common** — balance calculations with debits/credits
+- **Arbitrary precision** — unlimited decimal places
+- **Variable precision** — operations change precision
+- **Special values** — infinity, NaN support needed
+- **Database integration** — Ecto support
+- **Negatives are common** — balance calculations with debits/credits
 
 #### Quick Start
 
@@ -32,9 +32,9 @@ Dec.from_string("12.34")          # Precision inferred from string
 Dec.new("12.34", 2)               # Explicit precision, rounds if needed
 
 # Arithmetic (preserves precision by default)
-Dec.add(Dec.new(10, 2), Dec.new(5, 2))      # $15.00
+Dec.add(Dec.new(10, 2), Dec.new(5, 2))       # $15.00
 Dec.mult(Dec.new("2.5", 2), Dec.new("4", 2)) # $10.00
-Dec.div(Dec.new(100, 2), Dec.new(3, 2), 2)  # $33.33
+Dec.div(Dec.new(100, 2), Dec.new(3, 2), 2)   # $33.33
 
 # Comparisons (fast, allocation-free)
 Dec.lt?(price, max_price)
@@ -93,7 +93,7 @@ unit_price = Dec.from_string("19.99")
 quantity = Dec.new(5, 0)
 total = Dec.mult(unit_price, quantity)         # $99.95
 tax = Dec.mult(total, Dec.from_string("0.08")) # $7.996 → $8.00
-final = Dec.add(total, Dec.normalize(tax, 2)) # $107.95
+final = Dec.add(total, Dec.normalize(tax, 2))  # $107.95
 ```
 
 **Rounding**
