@@ -24,9 +24,9 @@ defmodule Utex.MixProject do
   defp deps do
     [
       {:typed_struct, "~> 0.3.0", runtime: false},
-      {:decimal, "~> 2.0"},
+      {:decimal, "~> 3.0"},
       {:jason, "~> 1.4", optional: true},
-      {:glazer, "~> 1.4", optional: true},
+      {:glazer, "~> 1.4", optional: true, manager: :mix},
       {:ex_doc, "~> 0.30", only: :dev},
       {:exalign, "~> 0.1", only: :dev, runtime: false},
       {:credo, "~> 1.7", only: :dev, runtime: false},

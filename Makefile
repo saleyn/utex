@@ -1,4 +1,4 @@
-.PHONY: help test coverage format format-check lint dialyzer check clean deps docs install shell
+.PHONY: help test coverage format format-check lint dialyzer check clean deps docs install shell bump-version
 
 # Default target
 help:
@@ -17,6 +17,7 @@ help:
 	@echo "  make clean             Clean build artifacts"
 	@echo "  make install           Install mix dependencies"
 	@echo "  make shell             Open interactive Elixir shell"
+	@echo "  make bump-version      Bump patch version (or VSN=X.Y.Z for specific, TAG=1 to create tag)"
 	@echo "  make help              Show this help message"
 
 test:
@@ -58,3 +59,30 @@ install: deps
 
 shell:
 	iex -S mix
+
+bump-version:
+	@CURRENT=$$(grep -oP 'version: "\K[^"]+' mix.exs); \
+	if [ -z "$(VSN)" ]; then \
+		MAJOR=$${CURRENT%.*.*}; \
+		MINOR=$${CURRENT#*.}; MINOR=$${MINOR%.*}; \
+		PATCH=$${CURRENT##*.}; \
+		NEW_VERSION="$$MAJOR.$$MINOR.$$((PATCH + 1))"; \
+	else \
+		NEW_VERSION="$(VSN)"; \
+	fi; \
+	echo "Bumping version from $$CURRENT to $$NEW_VERSION"; \
+	sed -i "s/version: \"$$CURRENT\"/version: \"$$NEW_VERSION\"/" mix.exs; \
+	mix format mix.exs 2>/dev/null || true; \
+	git add mix.exs; \
+	git commit -m "Bump version to $$NEW_VERSION"; \
+	if [ "$(TAG)" = "1" ]; then \
+		git tag "$$NEW_VERSION"; \
+		echo "✓ Version bumped to $$NEW_VERSION"; \
+		echo "✓ Tag created: $$NEW_VERSION"; \
+		echo ""; \
+		echo "To push: git push origin main && git push origin $$NEW_VERSION"; \
+	else \
+		echo "✓ Version bumped to $$NEW_VERSION"; \
+		echo ""; \
+		echo "To create tag and push: make bump-version VSN=$$NEW_VERSION TAG=1"; \
+	fi
