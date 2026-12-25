@@ -53,7 +53,8 @@ jobs:
       - name: Install rebar3
         run: |
           mkdir -p ~/.local/bin
-          curl -sL https://github.com/erlang/rebar3/releases/download/3.23.0/rebar3 -o ~/.local/bin/rebar3
+          # Download latest stable rebar3 escript (compatible with all OTP versions)
+          curl -sL https://s3.amazonaws.com/rebar3/rebar3 -o ~/.local/bin/rebar3
           chmod +x ~/.local/bin/rebar3
           echo "$HOME/.local/bin" >> $GITHUB_PATH
 
