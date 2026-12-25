@@ -1,0 +1,27 @@
+# Elixir
+/_build/
+/deps/
+*.beam
+*.ez
+erl_crash.dump
+.elixir_ls/
+
+# Mix
+.mix/
+*.plt
+
+# Environment variables
+.env
+.env.local
+
+# IDE
+.claude/
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.DS_Store
+
+# Test coverage
+/cover/
