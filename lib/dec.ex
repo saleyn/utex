@@ -973,9 +973,9 @@ defimpl String.Chars, for: Dec do
 end
 
 ## Support for serializing Dec via Jason encoding protocol (if available)
-if Code.ensure_compiled?(Jason) do
+if Code.ensure_compiled(Jason) == {:ok, Jason} do
   defimpl Jason.Encoder, for: Dec do
-    def encode(q, _opts),  do: "\"" <> Dec.to_string(q) <> "\""
+    def encode(q, _opts), do: "\"" <> Dec.to_string(q) <> "\""
   end
 end
 

@@ -8,7 +8,10 @@ defmodule Utex.MixProject do
       elixir: "~> 1.14",
       start_permanent: Mix.env() == :prod,
       deps: deps(),
-      test_coverage: [tool: :cover]
+      dialyzer: [
+        plt_add_deps: :app_tree,
+        ignore_warnings: ".dialyzer_ignore.exs"
+      ]
     ]
   end
 
@@ -24,7 +27,10 @@ defmodule Utex.MixProject do
       {:decimal, "~> 2.0"},
       {:jason, "~> 1.4", optional: true},
       {:glazer, "~> 1.4", optional: true},
-      {:ex_doc, "~> 0.30", only: :dev}
+      {:ex_doc, "~> 0.30", only: :dev},
+      {:exalign, "~> 0.1", only: :dev, runtime: false},
+      {:credo, "~> 1.7", only: :dev, runtime: false},
+      {:dialyxir, "~> 1.4", only: :dev, runtime: false}
     ]
   end
 end

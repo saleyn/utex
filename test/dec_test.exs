@@ -2,10 +2,10 @@ defmodule DecTest do
   use ExUnit.Case
   doctest Dec
 
-  ##----------------------------------------------------------------------------
-  #-----------------------------------------------------------------------------
+  ## ----------------------------------------------------------------------------
+  # -----------------------------------------------------------------------------
   ## Construction Functions
-  ##----------------------------------------------------------------------------
+  ## ----------------------------------------------------------------------------
 
   describe "new/0" do
     test "creates zero with no arguments" do
@@ -25,7 +25,7 @@ defmodule DecTest do
 
   describe "new/3" do
     test "creates Dec from integer with precision" do
-      assert %Dec{magnitude: 10000, precision: 2} = Dec.new(100, 2)
+      assert %Dec{magnitude: 10_000, precision: 2} = Dec.new(100, 2)
     end
 
     test "creates Dec from float with precision" do
@@ -38,12 +38,12 @@ defmodule DecTest do
 
     test "creates Dec from Decimal with precision" do
       decimal = Decimal.new("123.45")
-      assert %Dec{magnitude: 12345, precision: 2} = Dec.new(decimal, 2)
+      assert %Dec{magnitude: 12_345, precision: 2} = Dec.new(decimal, 2)
     end
 
     test "creates Dec with display flag" do
-      assert %Dec{magnitude: 10000, precision: 2, display: "100.00"}
-           =  Dec.new(100, 2, true)
+      assert %Dec{magnitude: 10_000, precision: 2, display: "100.00"} =
+               Dec.new(100, 2, true)
     end
 
     test "rejects negative precision" do
@@ -56,13 +56,14 @@ defmodule DecTest do
   describe "new!/3" do
     test "creates Dec from Decimal without rounding" do
       decimal = Decimal.new("0.16")
-      assert %Dec{magnitude: 1600, precision: 4}
-           =  Dec.new!(decimal, 4)
+
+      assert %Dec{magnitude: 1600, precision: 4} =
+               Dec.new!(decimal, 4)
     end
 
     test "creates Dec from string without rounding" do
-      assert %Dec{magnitude: 1234, precision: 2}
-           =  Dec.new!("12.34", 2)
+      assert %Dec{magnitude: 1234, precision: 2} =
+               Dec.new!("12.34", 2)
     end
 
     test "raises when precision would be lost" do
@@ -72,8 +73,8 @@ defmodule DecTest do
     end
 
     test "creates Dec from integer" do
-      assert %Dec{magnitude: 10000, precision: 2}
-           =  Dec.new!(100, 2)
+      assert %Dec{magnitude: 10_000, precision: 2} =
+               Dec.new!(100, 2)
     end
   end
 
@@ -83,7 +84,8 @@ defmodule DecTest do
     end
 
     test "creates Dec with display flag" do
-      assert %Dec{magnitude: 1234, precision: 2, display: "12.34"} = Dec.verbatim_new(1234, 2, true)
+      assert %Dec{magnitude: 1234, precision: 2, display: "12.34"} =
+               Dec.verbatim_new(1234, 2, true)
     end
 
     test "creates Dec without display flag" do
@@ -101,7 +103,8 @@ defmodule DecTest do
     end
 
     test "handles strings with many decimal places" do
-      assert %Dec{magnitude: 123456, precision: 6, display: "0.123456"} = Dec.from_string("0.123456")
+      assert %Dec{magnitude: 123_456, precision: 6, display: "0.123456"} =
+               Dec.from_string("0.123456")
     end
   end
 
@@ -111,7 +114,7 @@ defmodule DecTest do
     end
 
     test "pads with zeros when precision is greater" do
-      assert %Dec{magnitude: 123400, precision: 4} = Dec.from_string("12.34", 4)
+      assert %Dec{magnitude: 123_400, precision: 4} = Dec.from_string("12.34", 4)
     end
 
     test "handles empty string" do
@@ -133,7 +136,7 @@ defmodule DecTest do
 
   describe "from_float/2-3" do
     test "converts float to Dec" do
-      assert %Dec{magnitude: 150, precision: 2} =  Dec.from_float(1.5, 2)
+      assert %Dec{magnitude: 150, precision: 2} = Dec.from_float(1.5, 2)
     end
 
     test "sets display when flag is true" do
@@ -148,9 +151,9 @@ defmodule DecTest do
     end
   end
 
-  ##----------------------------------------------------------------------------
+  ## ----------------------------------------------------------------------------
   ## Conversion Functions
-  ##----------------------------------------------------------------------------
+  ## ----------------------------------------------------------------------------
 
   describe "to_string/1" do
     test "converts Dec to string representation" do
@@ -208,9 +211,9 @@ defmodule DecTest do
     end
   end
 
-  ##----------------------------------------------------------------------------
+  ## ----------------------------------------------------------------------------
   ## Normalization Functions
-  ##----------------------------------------------------------------------------
+  ## ----------------------------------------------------------------------------
 
   describe "normalize/2" do
     test "increases precision" do
@@ -246,6 +249,7 @@ defmodule DecTest do
 
     test "raises when precision would be lost" do
       dec = Dec.new("12.3456", 4)
+
       assert_raise ArgumentError, fn ->
         Dec.normalize!(dec, 2)
       end
@@ -259,9 +263,9 @@ defmodule DecTest do
     end
   end
 
-  ##----------------------------------------------------------------------------
+  ## ----------------------------------------------------------------------------
   ## Arithmetic Functions
-  ##----------------------------------------------------------------------------
+  ## ----------------------------------------------------------------------------
 
   describe "mult/2-4" do
     test "multiplies two decimals" do
@@ -453,7 +457,7 @@ defmodule DecTest do
   describe "scale/2" do
     test "scales up by increasing precision" do
       result = Dec.scale(Dec.new("1.23", 2), 2)
-      assert result.magnitude == 12300
+      assert result.magnitude == 12_300
       assert result.precision == 4
     end
 
@@ -488,9 +492,9 @@ defmodule DecTest do
     end
   end
 
-  ##----------------------------------------------------------------------------
+  ## ----------------------------------------------------------------------------
   ## Comparison Functions
-  ##----------------------------------------------------------------------------
+  ## ----------------------------------------------------------------------------
 
   describe "lt?/2" do
     test "returns true when first is less" do
@@ -661,9 +665,9 @@ defmodule DecTest do
     end
   end
 
-  ##----------------------------------------------------------------------------
+  ## ----------------------------------------------------------------------------
   ## Utility Functions
-  ##----------------------------------------------------------------------------
+  ## ----------------------------------------------------------------------------
 
   describe "zero?/1" do
     test "returns true for zero" do
@@ -731,9 +735,9 @@ defmodule DecTest do
     end
   end
 
-  ##----------------------------------------------------------------------------
+  ## ----------------------------------------------------------------------------
   ## Display Functions
-  ##----------------------------------------------------------------------------
+  ## ----------------------------------------------------------------------------
 
   describe "set_display/1" do
     test "generates display from magnitude and precision" do
@@ -778,7 +782,7 @@ defmodule DecTest do
     test "handles decimal in middle of string" do
       # Test case where magnitude has more digits than precision
       # e.g., magnitude=12345 with precision=2 should display as "123.45"
-      dec = Dec.verbatim_new(12345, 2)
+      dec = Dec.verbatim_new(12_345, 2)
       assert Dec.get_display(dec) == "123.45"
     end
 
@@ -802,9 +806,9 @@ defmodule DecTest do
     end
   end
 
-  ##----------------------------------------------------------------------------
+  ## ----------------------------------------------------------------------------
   ## Accessor Functions
-  ##----------------------------------------------------------------------------
+  ## ----------------------------------------------------------------------------
 
   describe "precision/1" do
     test "returns the precision" do
@@ -814,13 +818,13 @@ defmodule DecTest do
 
   describe "magnitude/1" do
     test "returns the magnitude" do
-      assert 10000 == Dec.magnitude(Dec.new(100, 2))
+      assert 10_000 == Dec.magnitude(Dec.new(100, 2))
     end
   end
 
-  ##----------------------------------------------------------------------------
+  ## ----------------------------------------------------------------------------
   ## Guard Functions
-  ##----------------------------------------------------------------------------
+  ## ----------------------------------------------------------------------------
 
   describe "is_dec/1" do
     test "returns true for valid Dec" do
@@ -835,9 +839,9 @@ defmodule DecTest do
     end
   end
 
-  ##----------------------------------------------------------------------------
+  ## ----------------------------------------------------------------------------
   ## Macros
-  ##----------------------------------------------------------------------------
+  ## ----------------------------------------------------------------------------
 
   describe "zero/0" do
     test "creates Dec representing 0.0" do
@@ -866,9 +870,9 @@ defmodule DecTest do
     end
   end
 
-  ##----------------------------------------------------------------------------
+  ## ----------------------------------------------------------------------------
   ## Protocol Implementations
-  ##----------------------------------------------------------------------------
+  ## ----------------------------------------------------------------------------
 
   describe "String.Chars" do
     test "converts to string using String.Chars protocol" do
@@ -902,22 +906,24 @@ defmodule DecTest do
     end
   end
 
-  describe "Jason.Encoder" do
-    test "encodes Dec as JSON string" do
-      dec = Dec.new("12.34", 2)
-      {:ok, json} = Jason.encode(dec)
-      assert json == "\"12.34\""
+  if Code.ensure_loaded(Jason) == :ok do
+    describe "Jason.Encoder" do
+      test "encodes Dec as JSON string" do
+        dec = Dec.new("12.34", 2)
+        {:ok, json} = Jason.encode(dec)
+        assert json == "\"12.34\""
+      end
     end
   end
 
-  ##----------------------------------------------------------------------------
+  ## ----------------------------------------------------------------------------
   ## Edge Cases and Special Values
-  ##----------------------------------------------------------------------------
+  ## ----------------------------------------------------------------------------
 
   describe "edge cases" do
     test "handles very large magnitudes" do
       large = Dec.new(999_999_999_999, 2)
-      assert Dec.magnitude(large) == 999_999_999_999_00
+      assert Dec.magnitude(large) == 99_999_999_999_900
     end
 
     test "handles zero magnitude" do
@@ -991,7 +997,7 @@ defmodule DecTest do
     test "normalize increasing precision" do
       dec = Dec.new("12.3", 1)
       result = Dec.normalize(dec, 3)
-      assert result.magnitude == 12300
+      assert result.magnitude == 12_300
       assert result.precision == 3
     end
 
@@ -1025,7 +1031,7 @@ defmodule DecTest do
 
     test "from_string with many decimal places" do
       result = Dec.from_string("0.123456789", 5)
-      assert result.magnitude == 12346
+      assert result.magnitude == 12_346
       assert result.precision == 5
     end
 
@@ -1239,6 +1245,7 @@ defmodule DecTest do
 
     test "new! rejects non-matching precision change" do
       decimal = Decimal.new("0.123")
+
       assert_raise ArgumentError, fn ->
         Dec.new!(decimal, 1)
       end
@@ -1689,7 +1696,7 @@ defmodule DecTest do
       tests = [
         {Dec.new("0", 0), "Dec.new(\"0\", 0)"},
         {Dec.new("100.50", 2), "Dec.new(\"100.50\", 2)"},
-        {Dec.new("0.001", 3), "Dec.new(\"0.001\", 3)"},
+        {Dec.new("0.001", 3), "Dec.new(\"0.001\", 3)"}
       ]
 
       Enum.each(tests, fn {dec, expected} ->
@@ -1699,9 +1706,9 @@ defmodule DecTest do
     end
   end
 
-  ##----------------------------------------------------------------------------
+  ## ----------------------------------------------------------------------------
   ## Complex Scenarios
-  ##----------------------------------------------------------------------------
+  ## ----------------------------------------------------------------------------
 
   describe "real-world scenarios" do
     test "financial calculation: calculate 15% tip on $45.99" do
@@ -1746,11 +1753,11 @@ defmodule DecTest do
       sorted = Enum.sort(prices, &Dec.lt?/2)
 
       assert sorted == [
-        Dec.new("5.67", 2),
-        Dec.new("12.34", 2),
-        Dec.new("23.45", 2),
-        Dec.new("89.01", 2)
-      ]
+               Dec.new("5.67", 2),
+               Dec.new("12.34", 2),
+               Dec.new("23.45", 2),
+               Dec.new("89.01", 2)
+             ]
     end
   end
 end
